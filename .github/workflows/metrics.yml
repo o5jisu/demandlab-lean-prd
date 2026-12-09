@@ -1,0 +1,11 @@
+name: metrics
+on:
+  workflow_dispatch:
+  push:
+    paths: ["experiments/**"]
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I experiments/analyze.py experiments/cycle-1 || true
