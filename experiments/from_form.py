@@ -21,7 +21,9 @@ def main(src, out):
         if len(r) < 15:
             sys.exit(f"{i}번째 응답: 열이 {len(r)}개뿐입니다 (FORM.md 기준 15개 이상). 질문 순서를 확인하세요.")
         pid = f"P{i}"
-        ses.append([pid, 0, "설문응답", "y" if r[1].startswith("예") else "n",
+        a1 = r[1].strip()
+        seg = "운영자" if a1.startswith("체험단") else "판매자" if a1.startswith("온라인") else "기타"
+        ses.append([pid, 0, seg, "y" if seg == "운영자" else "n",
                     "y" if r[2].strip() == "예" else "n", r[0][:10]])
         for k in range(3):
             base = 3 + 4 * k
