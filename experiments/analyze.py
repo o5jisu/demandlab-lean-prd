@@ -2,10 +2,12 @@
 """Cycle 1 (E2) 분석: M2 검수 판정 동의율, M3 보완 요청 사용 의향률.
 
 규칙 (과제 §Part C):
-- 실제 응답자 5명 미만이면 결론을 내지 않는다.
+- 판정은 목표 세그먼트(체험단 운영자)만으로 한다 (06 E2 "목표 세그먼트 외 응답은 참고용으로만 쓴다").
+  운영자가 5명 미만이면 판정하지 않는다 (06 §4 "사업자 5명 이상").
+  2026-12-11 수정: 이전 버전은 판매 경험자(운영자+판매자) 전체로 판정해 06과 어긋났다.
+  추가 모집 응답을 보기 전에 06에 맞췄다.
 - is_virtual=1 행은 별도 집계하고 판정에 쓰지 않는다 (가상 데이터는 최대 70% 감점 대상).
-- 세그먼트(운영자·판매자·기타)별로 따로 출력한다. 판정은 판매 경험자(운영자+판매자) 기준이고,
-  기타(판매 경험 없음)는 참고용으로만 보여 준다.
+- 세그먼트(운영자·판매자·기타)와 판매 경험자 전체를 참고용으로 따로 출력한다.
 - 임계값은 docs/prd/06-experiment-plan.md 와 같아야 한다 (M2 70/50, M3 60/40).
 사용법: python3 -I experiments/analyze.py experiments/cycle-1
 """
@@ -52,18 +54,18 @@ def main(d):
     if len(real) < 5:
         print("=> 실제 응답자 5명 미만: 결론 없음. 모집을 더 진행하세요.")
         return 1
+    op = [r for r in rv if real[r["participant_id"]] == "운영자"]
+    n_op = counts["운영자"]
+    print("[판정 기준: 목표 세그먼트 = 체험단 운영자 (06 E2)]")
+    report("운영자", op, judge=n_op >= 5)
+    if n_op < 5:
+        print(f"  ※ 운영자 {n_op}명 — 5명 미만이라 판정 보류 (06 §4). 운영자 모집을 더 진행하세요.")
+    print("[참고용]")
     seller = [r for r in rv if real[r["participant_id"]] in ("운영자", "판매자")]
-    n_seller = counts["운영자"] + counts["판매자"]
-    print("[판정 기준: 판매 경험자 = 운영자+판매자]")
-    report("판매 경험자", seller, judge=n_seller >= 5)
-    if n_seller < 5:
-        print(f"  ※ 판매 경험자 {n_seller}명 — 5명 미만이라 판정하지 않고 참고용으로만 기록")
-    print("[세그먼트별]")
-    for s in ("운영자", "판매자", "기타"):
+    report("판매 경험자(운영자+판매자)", seller, judge=False)
+    for s in ("판매자", "기타"):
         report(s, [r for r in rv if real[r["participant_id"]] == s], judge=False)
-    if counts["운영자"] < 3:
-        print("  ※ 목표 세그먼트(체험단 운영자) 표본이 3명 미만 — 11에 한계로 기록할 것")
-    return 0
+    return 0 if n_op >= 5 else 1
 
 
 if __name__ == "__main__":
