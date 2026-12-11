@@ -11,6 +11,21 @@ AI 리뷰단 운영 서비스 **DemandLab**의 PRD 12개를 `lean-prd` Agent Ski
 | `RETROSPECTIVE.md` | 회고 | D |
 | `docs/REVIEW-CHECKLIST.md` | 제출 전 사람 검토 체크리스트 | B |
 
+## 실행 방법
+```bash
+# 1. Skill 호출 (Claude Code, 저장소 루트에서)
+claude
+> /lean-prd            # 새 아이디어 → docs/prd/ 12개 생성 (generate 모드)
+> /lean-prd cycle      # 실험 결과 → 11 로그 추가 + 관련 섹션 갱신 (cycle 모드)
+
+# 2. PRD 검증 (PR마다 .github/workflows/validate-prd.yml 에서도 자동 실행)
+python3 -I .claude/skills/lean-prd/scripts/validate_prd.py docs/prd | tee docs/prd/VALIDATION.txt
+
+# 3. Cycle 1 재현: 구글폼 CSV → sessions/verdicts 변환 → M2·M3 판정
+python3 -I experiments/from_form.py experiments/cycle-1/form-responses.csv experiments/cycle-1
+python3 -I experiments/analyze.py experiments/cycle-1
+```
+
 ## 기여 범위
 - **DemandLab 제품(코드)**: 2026년 2학기 DevDay 출품작으로 이정경·오지수가 함께 만들었다. 이 저장소에는 제품 코드가 없고, PRD는 그 제품을 역PRD로 정리한 것이다.
 - **과제 5 (이 저장소 전체)**: 오지수 단독. Skill 설계·수정, PRD 생성·검토, Cycle 1 설문 제작·모집·분석·결정, 회고를 혼자 했다.
