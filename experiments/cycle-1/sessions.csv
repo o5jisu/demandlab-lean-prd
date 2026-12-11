@@ -1,1 +1,10 @@
 participant_id,is_virtual,segment,has_run_campaign,problem_experienced_monthly,date
+P1,0,판매자,n,y,2026/12/11
+P2,0,운영자,y,y,2026/12/11
+P3,0,운영자,y,y,2026/12/11
+P4,0,판매자,n,n,2026/12/11
+P5,0,판매자,n,n,2026/12/11
+P6,0,판매자,n,y,2026/12/11
+P7,0,운영자,y,y,2026/12/11
+P8,0,운영자,y,y,2026/12/11
+P9,0,운영자,y,y,2026/12/11

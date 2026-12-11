@@ -15,7 +15,7 @@ ok    [team] FTE 검사 완료
 ok    [events] 04/05 이벤트 이름 일치 (7개)
 ok    [threshold] 지표 6개 숫자 일관성 검사 완료
 ok    [stack-src] 출처·확인일 검사 완료
-ok    [evidence] 실측 표기 없음 (Cycle 1 이전)
+ok    [evidence] Cycle 1 까지 기록됨 — 실측 표기 허용
 ok    [aarrr] AARRR 5단계 모두 포함
 ok    [pivot-types] Pivot 유형 4종류 사용
 

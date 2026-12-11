@@ -1,0 +1,178 @@
+{
+  "inspections": [
+    {
+      "reviewId": "S1",
+      "text": "디자인 예쁘고 시원해요. 배송도 빨랐어요. 추천합니다!",
+      "status": "보완 필요",
+      "satisfiedCount": 0,
+      "partialCount": 0,
+      "missingCount": 3,
+      "unknownCount": 0,
+      "notApplicableCount": 0,
+      "summary": "디자인 및 배송에 대한 긍정적인 평가.",
+      "needsRevision": true,
+      "specificity": "구체성 부족",
+      "conflicts": [],
+      "unsupportedClaims": [],
+      "disclosure": {
+        "status": "언급 없음",
+        "evidence": "",
+        "feedback": "정보 없음"
+      },
+      "items": [
+        {
+          "guideItemId": "situation",
+          "title": "사용 상황",
+          "required": true,
+          "status": "미충족",
+          "evidence": "디자인 예쁘고 시원해요.",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "사용 상황에 대한 정보가 부족합니다."
+        },
+        {
+          "guideItemId": "effect",
+          "title": "구체적 효과",
+          "required": true,
+          "status": "미충족",
+          "evidence": "",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "효과에 대한 구체적인 정보가 없습니다."
+        },
+        {
+          "guideItemId": "limits",
+          "title": "단점·한계 솔직히",
+          "required": true,
+          "status": "미충족",
+          "evidence": "",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "단점이나 한계에 대한 정보가 없습니다."
+        }
+      ],
+      "guideVersion": "cycle1-sample-v1",
+      "provider": "ollama",
+      "model": "gemma3:4b",
+      "inspectedAt": "2026-12-11T03:30:12.244Z"
+    },
+    {
+      "reviewId": "S2",
+      "text": "출퇴근 지하철에서 썼는데 목 뒤가 확실히 시원했고 배터리는 2시간쯤 갔어요. 소음은 조금 있어요.",
+      "status": "보완 필요",
+      "satisfiedCount": 2,
+      "partialCount": 1,
+      "missingCount": 0,
+      "unknownCount": 0,
+      "notApplicableCount": 0,
+      "summary": "지하철에서 사용 경험을 바탕으로 효과와 단점을 언급.",
+      "needsRevision": true,
+      "specificity": "구체적",
+      "conflicts": [],
+      "unsupportedClaims": [],
+      "disclosure": {
+        "status": "언급 없음",
+        "evidence": "",
+        "feedback": "정보 없음"
+      },
+      "items": [
+        {
+          "guideItemId": "situation",
+          "title": "사용 상황",
+          "required": true,
+          "status": "충족",
+          "evidence": "출퇴근 지하철에서 썼는데 목 뒤가 확실히 시원했고 배터리는 2시간쯤 갔어요.",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "지하철 사용 상황에 대한 정보가 제공됩니다."
+        },
+        {
+          "guideItemId": "effect",
+          "title": "구체적 효과",
+          "required": true,
+          "status": "충족",
+          "evidence": "배터리는 2시간쯤 갔어요.",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "배터리 지속 시간은 2시간으로 구체적으로 설명됩니다."
+        },
+        {
+          "guideItemId": "limits",
+          "title": "단점·한계 솔직히",
+          "required": true,
+          "status": "부분 충족",
+          "evidence": "소음은 조금 있어요.",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "소음이 있다는 점이 단점으로 언급됩니다."
+        }
+      ],
+      "guideVersion": "cycle1-sample-v1",
+      "provider": "ollama",
+      "model": "gemma3:4b",
+      "inspectedAt": "2026-12-11T03:30:12.244Z"
+    },
+    {
+      "reviewId": "S3",
+      "text": "그냥 보통이에요.",
+      "status": "보완 필요",
+      "satisfiedCount": 0,
+      "partialCount": 0,
+      "missingCount": 3,
+      "unknownCount": 0,
+      "notApplicableCount": 0,
+      "summary": "평범한 사용 경험을 나타내는 간단한 리뷰.",
+      "needsRevision": true,
+      "specificity": "일부 불명확",
+      "conflicts": [],
+      "unsupportedClaims": [],
+      "disclosure": {
+        "status": "언급 없음",
+        "evidence": "",
+        "feedback": "정보 없음"
+      },
+      "items": [
+        {
+          "guideItemId": "situation",
+          "title": "사용 상황",
+          "required": true,
+          "status": "미충족",
+          "evidence": "",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "사용 상황에 대한 정보가 없습니다."
+        },
+        {
+          "guideItemId": "effect",
+          "title": "구체적 효과",
+          "required": true,
+          "status": "미충족",
+          "evidence": "",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "효과에 대한 구체적인 정보가 없습니다."
+        },
+        {
+          "guideItemId": "limits",
+          "title": "단점·한계 솔직히",
+          "required": true,
+          "status": "미충족",
+          "evidence": "",
+          "missingInfo": [],
+          "unclearInfo": [],
+          "feedback": "단점이나 한계에 대한 정보가 없습니다."
+        }
+      ],
+      "guideVersion": "cycle1-sample-v1",
+      "provider": "ollama",
+      "model": "gemma3:4b",
+      "inspectedAt": "2026-12-11T03:30:12.244Z"
+    }
+  ],
+  "metadata": {
+    "provider": "ollama",
+    "model": "gemma3:4b",
+    "inspectedAt": "2026-12-11T03:30:12.248Z",
+    "guideVersion": "cycle1-sample-v1"
+  }
+}
