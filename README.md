@@ -28,6 +28,7 @@ python3 -I experiments/analyze.py experiments/cycle-1
 
 ## 기여 범위
 - **DemandLab 제품(코드)**: 2026년 2학기 DevDay 출품작으로 이정경·오지수가 함께 만들었다. 이 저장소에는 제품 코드가 없고, PRD는 그 제품을 역PRD로 정리한 것이다.
+  - DevDay 출품 자료: [`docs/devday/DemandLab-DevDay-poster.pdf`](docs/devday/DemandLab-DevDay-poster.pdf) (2026 DevDay 기초트랙, 팀 OEG)
 - **과제 5 (이 저장소 전체)**: 오지수 단독. Skill 설계·수정, PRD 생성·검토, Cycle 1 설문 제작·모집·분석·결정, 회고를 혼자 했다.
 - `07-team.md`의 역할·FTE 표는 과제가 요구하는 "제품을 MS3까지 끌고 가는 데 필요한 인력 계획"이며, 과제 수행자를 뜻하지 않는다.
 
